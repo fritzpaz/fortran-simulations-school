@@ -1,6 +1,6 @@
 # Fortran Numerical & Monte Carlo Simulations
 
-Six classic numerical methods and Monte Carlo simulations written in Fortran (originally built for CMS 495 Numerical Methods at Rollins College), organized with a reproducible `Makefile`, C-ABI/WASM Euler kernel, and `gfortran` CI.
+Archive of six numerical methods and Monte Carlo simulations written in Fortran at **Rollins College (Spring 2021, CMS 495 Numerical Methods)**, organized with a reproducible `Makefile`, C-ABI/WASM Euler kernel, and `gfortran` CI.
 
 ## Simulations
 
