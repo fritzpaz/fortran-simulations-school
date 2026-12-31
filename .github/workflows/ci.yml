@@ -1,0 +1,37 @@
+name: Fortran CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install gfortran
+        run: sudo apt-get update && sudo apt-get install -y gfortran
+      - name: Build all six Fortran simulations and C-ABI Euler kernel
+        run: make all
+      - name: Verify Euler ODE numerical output
+        run: |
+          out=$(printf "0.1\n1\n0\n" | ./build/euler_ode)
+          echo "$out"
+          echo "$out" | grep -q "0.80008"
+      - name: Verify planetary orbits CSV generation
+        run: |
+          printf "1\n120\n" | ./build/planet_orbits
+          test -s planetOrbits.csv
+          wc -l planetOrbits.csv
+          rm -f planetOrbits.csv
+      - name: Verify Toothpicks Monte Carlo pi estimate
+        run: |
+          out=$(printf "100000\n0\n" | ./build/toothpicks_pi)
+          echo "$out"
+          python3 -c '
+          import re, sys
+          nums = [float(x) for x in re.findall(r"\b3\.\d+\b", sys.argv[1])]
+          assert nums and any(2.9 <= n <= 3.4 for n in nums), f"Unexpected pi output: {sys.argv[1]}"
+          print("Verified pi estimate:", nums[-1])
+          ' "$out"
